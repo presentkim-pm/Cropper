@@ -50,7 +50,7 @@ class Main extends PluginBase implements Listener{
         $this->getServer()->getPluginManager()->registerEvents($this, $this);
     }
 
-    /** @priority HIGHEST */
+    /** @priority HIGH */
     public function onBlockBreakEvent(BlockBreakEvent $event) : void{
         $block = $event->getBlock();
         if(!self::isRipeCrop($block)){
