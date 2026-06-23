@@ -83,7 +83,11 @@ class Main extends PluginBase implements Listener{
         $this->getScheduler()->scheduleDelayedTask(new ClosureTask(function() use ($player, $block, $seedItem) : void{
             $world = $player->getWorld();
             $pos = $block->getPosition();
-            if(!$world->useItemOn($pos->down(), $seedItem, Facing::UP, new Vector3(0, 0, 0), $player)){
+            if(
+                !$player->isConnected()
+                || !$player->isAlive()
+                || !$world->useItemOn($pos->down(), $seedItem, Facing::UP, new Vector3(0, 0, 0), $player)
+            ){
                 $world->dropItem($pos, $seedItem);
             }
         }), 1);
