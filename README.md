@@ -30,7 +30,7 @@ There are a lot of players who are bothered to plant seeds every time they harve
 This plugin is for those players.
 This plugin allows you to harvest crops while preserving their roots with right-click.
 
-:heavy_check_mark: **Supports thoes crops** : wheat, carrot, potato, beetroot
+:heavy_check_mark: **Supports those crops** : wheat, carrot, potato, beetroot
 
 ##
 
