@@ -1,8 +1,9 @@
 ---
 name: Cropper
 main: kim\present\cropper\Main
-version: 1.0.1
-api: [ 5.0.0 ]
+src-namespace-prefix: kim\present\cropper
+version: 2.0.0
+api: [ 5.51.0 ]
 author: PresentKim
 description: Harvesting crops while preserving their roots with right-click!
 ...

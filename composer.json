@@ -1,0 +1,30 @@
+{
+  "name": "presentkim/cropper",
+  "description": "Harvesting crops while preserving their roots with right-click, for axolotl-pm/PocketMine-MP",
+  "type": "project",
+  "license": "LGPL-3.0-or-later",
+  "require": {
+    "php": "^8.4",
+    "presentkim/remove-plugin-data-folder": "^2.0"
+  },
+  "require-dev": {
+    "axolotl-pm/pocketmine-mp": "^5.51",
+    "phpunit/phpunit": "^12.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "kim\\present\\cropper\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "kim\\present\\cropper\\tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "phpunit"
+  },
+  "config": {
+    "sort-packages": true
+  }
+}

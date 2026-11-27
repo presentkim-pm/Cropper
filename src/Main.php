@@ -41,11 +41,12 @@ use pocketmine\math\Vector3;
 use pocketmine\plugin\PluginBase;
 use pocketmine\scheduler\ClosureTask;
 
+use function array_values;
 use function count;
 
-class Main extends PluginBase implements Listener{
+final class Main extends PluginBase implements Listener{
 
-    public function onEnable() : void{
+    protected function onEnable() : void{
         PluginDataFolderEraser::erase($this);
         $this->getServer()->getPluginManager()->registerEvents($this, $this);
     }
@@ -75,7 +76,9 @@ class Main extends PluginBase implements Listener{
                 break;
             }
         }
-        if(!$found && count($player->getInventory()->removeItem($seedItem)) > 0){
+        if($found){
+            $event->setDrops(array_values($drops));
+        }elseif(count($player->getInventory()->removeItem($seedItem)) > 0){
             return;
         }
 
