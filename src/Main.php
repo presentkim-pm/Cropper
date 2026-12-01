@@ -42,9 +42,6 @@ use pocketmine\math\Vector3;
 use pocketmine\plugin\PluginBase;
 use pocketmine\scheduler\ClosureTask;
 
-use function array_values;
-use function count;
-
 final class Main extends PluginBase implements Listener{
 
     public const PERMISSION_USE = "cropper.use";
