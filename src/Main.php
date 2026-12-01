@@ -35,7 +35,6 @@ use pocketmine\event\block\BlockBreakEvent;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerExhaustEvent;
 use pocketmine\event\player\PlayerInteractEvent;
-use pocketmine\item\VanillaItems;
 use pocketmine\math\Facing;
 use pocketmine\math\Vector3;
 use pocketmine\plugin\PluginBase;
@@ -115,8 +114,9 @@ final class Main extends PluginBase implements Listener{
             return;
         }
 
-        //Run useBreakOn() when after PlayerInteractEvent processing.
-        $item = VanillaItems::AIR();
+        // Break with a copy of the held item, so its enchantments (e.g. fortune) apply to the drops
+        // without wearing out the tool.
+        $item = clone $player->getInventory()->getItemInHand();
         if($player->getWorld()->useBreakOn($block->getPosition(), $item, $player, true)){
             $player->getHungerManager()->exhaust(0.005, PlayerExhaustEvent::CAUSE_MINING);
         }
