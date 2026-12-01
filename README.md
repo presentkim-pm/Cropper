@@ -33,6 +33,7 @@ This plugin is for those players.
 - Supports those crops: wheat, carrot, potato, beetroot, nether wart and cocoa.
 - The held tool's fortune enchantment applies to right-click harvesting, and the tool does not lose durability.
 - Only for survival players, and not while sneaking. Harvesting by right-click costs a little hunger, like mining.
+- A planting sound and a small burst of green particles show that the crop was replanted.
 - Breaking a fully grown crop in the usual way replants it as well.
 - No commands or configuration.
 
