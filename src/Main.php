@@ -41,10 +41,15 @@ use pocketmine\math\Facing;
 use pocketmine\math\Vector3;
 use pocketmine\plugin\PluginBase;
 use pocketmine\scheduler\ClosureTask;
+use pocketmine\world\particle\HappyVillagerParticle;
+use pocketmine\world\World;
 
 final class Main extends PluginBase implements Listener{
 
     public const PERMISSION_USE = "cropper.use";
+
+    /** Number of green particles shown when a crop is replanted */
+    private const REPLANT_PARTICLE_COUNT = 5;
 
     protected function onEnable() : void{
         PluginDataFolderEraser::erase($this);
@@ -89,13 +94,17 @@ final class Main extends PluginBase implements Listener{
         $this->getScheduler()->scheduleDelayedTask(new ClosureTask(function() use ($player, $block, $seedItem, $face) : void{
             $world = $player->getWorld();
             $pos = $block->getPosition();
+            // The break effects were already played by useBreakOn(), so only the planting effects are added here
             if(
                 !$player->isConnected()
                 || !$player->isAlive()
-                || !$world->useItemOn($pos->getSide(Facing::opposite($face)), $seedItem, $face, new Vector3(0, 0, 0), $player)
+                || !$world->useItemOn($pos->getSide(Facing::opposite($face)), $seedItem, $face, new Vector3(0, 0, 0), $player, true)
             ){
                 $world->dropItem($pos, $seedItem);
+                return;
             }
+
+            self::addReplantParticles($world, $pos->add(0.5, 0.3, 0.5));
         }), 1);
     }
 
@@ -123,6 +132,18 @@ final class Main extends PluginBase implements Listener{
         $item = clone $player->getInventory()->getItemInHand();
         if($player->getWorld()->useBreakOn($block->getPosition(), $item, $player, true)){
             $player->getHungerManager()->exhaust(0.005, PlayerExhaustEvent::CAUSE_MINING);
+        }
+    }
+
+    /** Adds a small burst of green particles around the given position */
+    private static function addReplantParticles(World $world, Vector3 $center) : void{
+        for($i = 0; $i < self::REPLANT_PARTICLE_COUNT; ++$i){
+            $offset = new Vector3(
+                (mt_rand(-100, 100) / 100) * 0.35,
+                (mt_rand(0, 100) / 100) * 0.4,
+                (mt_rand(-100, 100) / 100) * 0.35
+            );
+            $world->addParticle($center->addVector($offset), new HappyVillagerParticle());
         }
     }
 
