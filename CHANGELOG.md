@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### ✨ Features
+- Nether wart and cocoa are harvested and replanted too. Cocoa is replanted on the same side of the jungle log.
+- `cropper.use` permission (default: everyone) for right-click harvesting and automatic replanting.
+
+### 🐛 Fixes
+- Right-click harvesting ignored the held tool, so fortune had no effect. The drops now follow the held tool's
+  enchantments, and the tool does not lose durability.
+
 ## 2.0.0 (2026-11-27)
 
 The Poggit plugin version for the original [pmmp/PocketMine-MP](https://github.com/pmmp/PocketMine-MP) 5.x is kept on the
