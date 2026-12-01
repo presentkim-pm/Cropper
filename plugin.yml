@@ -6,4 +6,8 @@ version: 2.0.0
 api: [ 5.51.0 ]
 author: PresentKim
 description: Harvesting crops while preserving their roots with right-click!
+permissions:
+  cropper.use:
+    description: Allows harvesting crops by right-click and replanting them automatically
+    default: true
 ...

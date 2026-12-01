@@ -45,6 +45,8 @@ use function count;
 
 final class Main extends PluginBase implements Listener{
 
+    public const PERMISSION_USE = "cropper.use";
+
     protected function onEnable() : void{
         PluginDataFolderEraser::erase($this);
         $this->getServer()->getPluginManager()->registerEvents($this, $this);
@@ -58,7 +60,7 @@ final class Main extends PluginBase implements Listener{
         }
 
         $player = $event->getPlayer();
-        if(!$player->isSurvival()){
+        if(!$player->isSurvival() || !$player->hasPermission(self::PERMISSION_USE)){
             return;
         }
 
@@ -110,7 +112,7 @@ final class Main extends PluginBase implements Listener{
         }
 
         $player = $event->getPlayer();
-        if(!$player->isSurvival() || $player->isSneaking()){
+        if(!$player->isSurvival() || $player->isSneaking() || !$player->hasPermission(self::PERMISSION_USE)){
             return;
         }
 
