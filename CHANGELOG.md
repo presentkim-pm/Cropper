@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.1.0 (2026-12-01)
 
 ### ✨ Features
 - Nether wart and cocoa are harvested and replanted too. Cocoa is replanted on the same side of the jungle log.
