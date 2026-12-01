@@ -29,7 +29,9 @@ namespace kim\present\cropper;
 
 use kim\present\removeplugindatafolder\PluginDataFolderEraser;
 use pocketmine\block\Block;
+use pocketmine\block\CocoaBlock;
 use pocketmine\block\Crops;
+use pocketmine\block\NetherWartPlant;
 use pocketmine\block\Stem;
 use pocketmine\event\block\BlockBreakEvent;
 use pocketmine\event\Listener;
@@ -83,14 +85,17 @@ final class Main extends PluginBase implements Listener{
             return;
         }
 
+        // Cocoa is attached to the side of a jungle log, the others are planted on the block below
+        $face = $block instanceof CocoaBlock ? $block->getFacing() : Facing::UP;
+
         //Run useItemOn() when after BlockBreakEvent processing.
-        $this->getScheduler()->scheduleDelayedTask(new ClosureTask(function() use ($player, $block, $seedItem) : void{
+        $this->getScheduler()->scheduleDelayedTask(new ClosureTask(function() use ($player, $block, $seedItem, $face) : void{
             $world = $player->getWorld();
             $pos = $block->getPosition();
             if(
                 !$player->isConnected()
                 || !$player->isAlive()
-                || !$world->useItemOn($pos->down(), $seedItem, Facing::UP, new Vector3(0, 0, 0), $player)
+                || !$world->useItemOn($pos->getSide(Facing::opposite($face)), $seedItem, $face, new Vector3(0, 0, 0), $player)
             ){
                 $world->dropItem($pos, $seedItem);
             }
@@ -125,6 +130,12 @@ final class Main extends PluginBase implements Listener{
     }
 
     public static function isRipeCrop(Block $block) : bool{
-        return $block instanceof Crops && !($block instanceof Stem) && $block->getAge() >= $block::MAX_AGE;
+        return match(true){
+            $block instanceof Stem => false,
+            $block instanceof Crops => $block->getAge() >= Crops::MAX_AGE,
+            $block instanceof NetherWartPlant => $block->getAge() >= NetherWartPlant::MAX_AGE,
+            $block instanceof CocoaBlock => $block->getAge() >= CocoaBlock::MAX_AGE,
+            default => false
+        };
     }
 }
