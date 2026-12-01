@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.0 (2026-12-01)
+
+### ✨ Features
+- Replanting a crop now plays the block planting sound and shows a small burst of green (happy villager) particles at
+  the crop, so you can see it was replanted. The break effects still come from the harvest itself and are not repeated.
+
 ## 2.1.0 (2026-12-01)
 
 ### ✨ Features
