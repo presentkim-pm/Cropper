@@ -30,10 +30,17 @@ There are a lot of players who are bothered to plant seeds every time they harve
 This plugin is for those players.
 
 - Right-click a fully grown crop to harvest it; one seed is taken from the drops (or from the player's inventory) and replanted automatically.
-- Supports those crops: wheat, carrot, potato, beetroot.
+- Supports those crops: wheat, carrot, potato, beetroot, nether wart and cocoa.
+- The held tool's fortune enchantment applies to right-click harvesting, and the tool does not lose durability.
 - Only for survival players, and not while sneaking. Harvesting by right-click costs a little hunger, like mining.
 - Breaking a fully grown crop in the usual way replants it as well.
-- No commands, permissions or configuration.
+- No commands or configuration.
+
+### Permissions
+
+| Permission    | Default  | Description                                              |
+|---------------|----------|----------------------------------------------------------|
+| `cropper.use` | everyone | Harvest crops by right-click and replant them automatically |
 
 ---
 
